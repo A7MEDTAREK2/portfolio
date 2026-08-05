@@ -161,7 +161,7 @@ class FooterSection extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Built with ❤️ using Flutter',
+          'Designed and Developed by Ahmed Tarek',
           textAlign: TextAlign.center,
           style: GoogleFonts.inter(
             fontSize: 13,

@@ -62,14 +62,14 @@ class ProjectsSection extends StatelessWidget {
     final double screenWidth = MediaQuery.of(context).size.width;
 
     int crossAxisCount = 3;
-    double childAspectRatio = 0.52;
+    double childAspectRatio = 0.65; // ظبطنا النسبة لتكون أوسع وأكثر مرونة
 
     if (screenWidth < 768) {
-      crossAxisCount = 1;
-      childAspectRatio = 0.68;
+      crossAxisCount = 1; // عمود واحد للموبايل
+      childAspectRatio = 0.78;
     } else if (screenWidth < 1100) {
-      crossAxisCount = 2;
-      childAspectRatio = 0.52;
+      crossAxisCount = 2; // عمودين للتابلت
+      childAspectRatio = 0.62;
     }
 
     return Container(
@@ -123,24 +123,24 @@ class ProjectsSection extends StatelessWidget {
 
   Widget _buildProjectCard(BuildContext context, Map<String, dynamic> project) {
     return GlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(16),
-            ),
-            child: AspectRatio(
-              aspectRatio: 16 / 9,
-              child: Image.asset(
-                project['image'],
-                fit: BoxFit.cover,
-                alignment: Alignment.topCenter,
+      child: SingleChildScrollView( // استخدام سكرول خفيف داخل الكارت لمنع أي تداخل نهائياً
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(16),
+              ),
+              child: AspectRatio(
+                aspectRatio: 16 / 9,
+                child: Image.asset(
+                  project['image'],
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                ),
               ),
             ),
-          ),
-          Expanded(
-            child: Padding(
+            Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,8 +191,7 @@ class ProjectsSection extends StatelessWidget {
                     )
                         .toList(),
                   ),
-                  const Spacer(),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
@@ -234,8 +233,8 @@ class ProjectsSection extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
