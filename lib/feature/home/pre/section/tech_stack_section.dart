@@ -91,26 +91,37 @@ class TechStackSection extends StatelessWidget {
               const SizedBox(height: 48),
               LayoutBuilder(
                 builder: (context, constraints) {
+                  final double width = constraints.maxWidth;
+                  int crossAxisCount = 4;
+                  double childAspectRatio = 1.05;
+
+                  if (width < 768) {
+                    crossAxisCount = 1; // موبايل
+                    childAspectRatio = 1.6;
+                  } else if (width < 1100) {
+                    crossAxisCount = 2; // تابلت
+                    childAspectRatio = 1.2;
+                  }
+
                   return GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: _getGridCount(constraints.maxWidth),
+                      crossAxisCount: crossAxisCount,
                       crossAxisSpacing: 20,
                       mainAxisSpacing: 20,
-                      childAspectRatio: .95,
+                      childAspectRatio: childAspectRatio,
                     ),
                     itemCount: _techStack.length,
                     itemBuilder: (context, index) {
-                      // إضافة تأثير الأنيميشن لكل كارت بناءً على الـ Index الخاص به
                       return _buildTechCard(_techStack[index])
                           .animate()
                           .fadeIn(
                         duration: 400.ms,
-                        delay: (index * 60).ms, // تأخير زمني بسيط يتسلسل مع ظهور الكروت
+                        delay: (index * 60).ms,
                       )
                           .slideY(
-                        begin: 0.2, // حركة صعود خفيفة من الأسفل
+                        begin: 0.2,
                         end: 0,
                         duration: 400.ms,
                         delay: (index * 60).ms,
@@ -126,48 +137,37 @@ class TechStackSection extends StatelessWidget {
     );
   }
 
-  // تحديد عدد الأعمدة حسب عرض الشاشة عشان الـ Responsiveness يشتغل صح
-  int _getGridCount(double width) {
-    if (width >= 1100) {
-      return 4; // ديسبكتوب: 4 أعمدة
-    } else if (width >= 768) {
-      return 2; // تابلت: عمودين
-    } else {
-      return 1; // موبايل: عمود واحد
-    }
-  }
-
   Widget _buildTechCard(Map<String, String> tech) {
     return GlassCard(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               tech['icon'] ?? '📱',
-              style: GoogleFonts.inter(fontSize: 48),
+              style: GoogleFonts.inter(fontSize: 36),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             Text(
               tech['title'] ?? '',
               style: GoogleFonts.inter(
-                fontSize: 20,
+                fontSize: 18,
                 fontWeight: FontWeight.w600,
                 color: ColorConstants.textWhite,
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 4),
             Text(
               tech['description'] ?? '',
               style: GoogleFonts.inter(
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: FontWeight.w400,
                 color: ColorConstants.textGray,
-                height: 1.6,
+                height: 1.4,
               ),
               textAlign: TextAlign.center,
-              maxLines: 3,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
           ],

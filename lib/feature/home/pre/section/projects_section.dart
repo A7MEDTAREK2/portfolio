@@ -59,19 +59,6 @@ class ProjectsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double screenWidth = MediaQuery.of(context).size.width;
-
-    int crossAxisCount = 3;
-    double childAspectRatio = 0.65; // ظبطنا النسبة لتكون أوسع وأكثر مرونة
-
-    if (screenWidth < 768) {
-      crossAxisCount = 1; // عمود واحد للموبايل
-      childAspectRatio = 0.78;
-    } else if (screenWidth < 1100) {
-      crossAxisCount = 2; // عمودين للتابلت
-      childAspectRatio = 0.62;
-    }
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(
@@ -91,26 +78,51 @@ class ProjectsSection extends StatelessWidget {
                 subtitle: 'Featured Work',
               ),
               const SizedBox(height: 48),
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: _projects.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossAxisCount,
-                  crossAxisSpacing: 24,
-                  mainAxisSpacing: 24,
-                  childAspectRatio: childAspectRatio,
-                ),
-                itemBuilder: (context, index) {
-                  return _buildProjectCard(context, _projects[index])
-                      .animate()
-                      .fadeIn(
-                    duration: 400.ms,
-                    delay: (index * 150).ms,
-                  )
-                      .slideY(
-                    begin: .2,
-                    end: 0,
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final double width = constraints.maxWidth;
+
+                  // تحديد عدد الأعمدة بناءً على عرض الكونتينر المتاح
+                  int crossAxisCount = 3;
+                  if (width < 768) {
+                    crossAxisCount = 1;
+                  } else if (width < 1100) {
+                    crossAxisCount = 2;
+                  }
+
+                  // استخدام ListView في الموبايل والتابلت الضيق لتفادي مشاكل الـ GridView والـ AspectRatio
+                  if (crossAxisCount == 1) {
+                    return ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: _projects.length,
+                      separatorBuilder: (context, index) => const SizedBox(height: 24),
+                      itemBuilder: (context, index) {
+                        return _buildProjectCard(context, _projects[index])
+                            .animate()
+                            .fadeIn(duration: 400.ms, delay: (index * 150).ms)
+                            .slideY(begin: .2, end: 0);
+                      },
+                    );
+                  }
+
+                  // استخدام GridView للديسك توب والتابلت العريض مع ضبط مقاسات آمنة
+                  return GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: _projects.length,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: crossAxisCount,
+                      crossAxisSpacing: 24,
+                      mainAxisSpacing: 24,
+                      childAspectRatio: crossAxisCount == 2 ? 0.72 : 0.68,
+                    ),
+                    itemBuilder: (context, index) {
+                      return _buildProjectCard(context, _projects[index])
+                          .animate()
+                          .fadeIn(duration: 400.ms, delay: (index * 150).ms)
+                          .slideY(begin: .2, end: 0);
+                    },
                   );
                 },
               ),
@@ -123,24 +135,24 @@ class ProjectsSection extends StatelessWidget {
 
   Widget _buildProjectCard(BuildContext context, Map<String, dynamic> project) {
     return GlassCard(
-      child: SingleChildScrollView( // استخدام سكرول خفيف داخل الكارت لمنع أي تداخل نهائياً
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(16),
-              ),
-              child: AspectRatio(
-                aspectRatio: 16 / 9,
-                child: Image.asset(
-                  project['image'],
-                  fit: BoxFit.cover,
-                  alignment: Alignment.topCenter,
-                ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(
+              top: Radius.circular(16),
+            ),
+            child: AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Image.asset(
+                project['image'],
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
               ),
             ),
-            Padding(
+          ),
+          Expanded(
+            child: Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,41 +160,41 @@ class ProjectsSection extends StatelessWidget {
                   Text(
                     project['title'],
                     style: GoogleFonts.inter(
-                      fontSize: 22,
+                      fontSize: 20,
                       fontWeight: FontWeight.w700,
                       color: ColorConstants.textWhite,
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
                   Text(
                     project['description'],
                     style: GoogleFonts.inter(
-                      fontSize: 14,
-                      height: 1.6,
+                      fontSize: 13,
+                      height: 1.5,
                       color: ColorConstants.textGray,
                     ),
-                    maxLines: 4,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 14),
                   Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+                    spacing: 6,
+                    runSpacing: 6,
                     children: (project['technologies'] as List)
                         .map(
                           (tech) => Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 6,
+                        padding:  symmetricPadding(
+                          horizontal: 10,
+                          vertical: 4,
                         ),
                         decoration: BoxDecoration(
                           color: ColorConstants.primary.withOpacity(.12),
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           tech.toString(),
                           style: GoogleFonts.inter(
-                            fontSize: 12,
+                            fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: ColorConstants.primary,
                           ),
@@ -191,15 +203,16 @@ class ProjectsSection extends StatelessWidget {
                     )
                         .toList(),
                   ),
-                  const SizedBox(height: 24),
+                  const Spacer(),
+                  const SizedBox(height: 16),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
                         backgroundColor: ColorConstants.primary,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(8),
                         ),
                       ),
                       onPressed: () async {
@@ -226,6 +239,7 @@ class ProjectsSection extends StatelessWidget {
                         style: GoogleFonts.inter(
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
+                          fontSize: 14,
                         ),
                       ),
                     ),
@@ -233,9 +247,14 @@ class ProjectsSection extends StatelessWidget {
                 ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+}
+
+// Helper extension or constant fix for padding if needed, standard EdgeInsets used below:
+EdgeInsets symmetricPadding({required double horizontal, required double vertical}) {
+  return EdgeInsets.symmetric(horizontal: horizontal, vertical: vertical);
 }
