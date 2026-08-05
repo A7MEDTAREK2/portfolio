@@ -6,7 +6,7 @@ import '../section/hero_section.dart';
 import '../section/about_section.dart';
 import '../section/services_section.dart';
 import '../section/projects_section.dart';
-import '../section/tech_stack_section.dart'; // تم إضافة ملف الـ Tech Stack هنا
+import '../section/tech_stack_section.dart';
 import '../section/process_section.dart';
 import '../section/contact_section.dart';
 import '../section/footer_section.dart';
@@ -29,20 +29,20 @@ class _HomePageState extends State<HomePage> {
     _scrollController.addListener(_onScroll);
   }
 
-  // تتبع مكان السكرول لتحديث الـ Navbar بناءً على الارتفاعات
   void _onScroll() {
     if (_isAutoScrolling) return;
 
     final offset = _scrollController.offset;
-
     int newIndex = 0;
-    if (offset >= 3400) {
+
+    // تتبع دقيق لأماكن السكشنز أثناء السكرول اليدوي
+    if (offset >= 3800) {
       newIndex = 4; // Contact
-    } else if (offset >= 2600) {
-      newIndex = 3; // About / Process
-    } else if (offset >= 1800) {
-      newIndex = 2; // Services / Tech Stack
-    } else if (offset >= 700) {
+    } else if (offset >= 3000) {
+      newIndex = 3; // About & Process
+    } else if (offset >= 1500) {
+      newIndex = 2; // Services & Tech Stack
+    } else if (offset >= 500) {
       newIndex = 1; // Projects
     } else {
       newIndex = 0; // Home
@@ -55,7 +55,6 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  // دالة الانتقال السريع لأي سكشن عند الضغط عليه في الـ Navbar
   void _scrollToSection(int index) {
     setState(() {
       _currentNavIndex = index;
@@ -63,20 +62,32 @@ class _HomePageState extends State<HomePage> {
     });
 
     double targetOffset = 0.0;
-    if (index == 0) targetOffset = 0.0;
-    if (index == 1) targetOffset = 700.0;
-    if (index == 2) targetOffset = 1800.0;
-    if (index == 3) targetOffset = 2600.0;
-    if (index == 4) targetOffset = 3500.0;
+    switch (index) {
+      case 0:
+        targetOffset = 0.0; // Home
+        break;
+      case 1:
+        targetOffset = 600.0; // Projects
+        break;
+      case 2:
+        targetOffset = 1500.0; // Services & Tech Stack
+        break;
+      case 3:
+        targetOffset = 3600.0; // About & Process (تم ضبط المسافة لتناسب مكان الـ About بالظبط)
+        break;
+      case 4:
+        targetOffset = 4800.0; // Contact (آخر الصفحة خالص)
+        break;
+    }
 
     _scrollController
         .animateTo(
-      targetOffset,
+      targetOffset.clamp(0.0, _scrollController.position.maxScrollExtent),
       duration: const Duration(milliseconds: 700),
       curve: Curves.easeInOutCubic,
     )
         .then((_) {
-      Future.delayed(const Duration(milliseconds: 150), () {
+      Future.delayed(const Duration(milliseconds: 200), () {
         _isAutoScrolling = false;
       });
     });
@@ -112,7 +123,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                   const ProjectsSection(),
                   const ServicesSection(),
-                  const TechStackSection(), // تم إضافته هنا عشان يظهر في الصفحة
+                  const TechStackSection(),
                   const AboutSection(),
                   const ProcessSection(),
                   const ContactSection(),
