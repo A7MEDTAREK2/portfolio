@@ -1,63 +1,79 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/constans/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
-
+import '../../../../core/widget/responsive_layout.dart';
 
 class FooterSection extends StatelessWidget {
-  const FooterSection({super.key});
+  final VoidCallback? onBackToTop;
+
+  const FooterSection({super.key, this.onBackToTop});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
       color: ColorConstants.darkNavy,
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: AppConstants.maxWidth),
-        margin: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _buildFooterLogo(),
-                _buildSocialLinks(),
-                _buildBackToTop(),
-              ],
-            ),
-            const SizedBox(height: 24),
-            const Divider(color: ColorConstants.secondaryNavy),
-            const SizedBox(height: 24),
-            _buildFooterBottom(),
-          ],
+      child: Center(
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: AppConstants.maxWidth),
+          child: Column(
+            children: [
+              Responsive(
+                mobile: _buildMobileFooter(),
+                tablet: _buildDesktopFooter(),
+                desktop: _buildDesktopFooter(),
+              ),
+              const SizedBox(height: 24),
+              const Divider(color: ColorConstants.secondaryNavy),
+              const SizedBox(height: 24),
+              Responsive(
+                mobile: _buildMobileFooterBottom(),
+                tablet: _buildFooterBottom(),
+                desktop: _buildFooterBottom(),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
+  Widget _buildDesktopFooter() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        _buildFooterLogo(),
+        _buildBackToTop(),
+      ],
+    );
+  }
+
+  Widget _buildMobileFooter() {
+    return Column(
+      children: [
+        _buildFooterLogo(),
+        const SizedBox(height: 20),
+        _buildBackToTop(),
+      ],
+    );
+  }
+
   Widget _buildFooterLogo() {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            gradient: ColorConstants.primaryGradient,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: const Center(
-            child: Text(
-              'AT',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
-              ),
-            ),
+        // استبدال صندوق الحروف بصورة اللوجو مع حواف دائرية أنيقة
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.asset(
+            'assets/images/logo.png',
+            width: 80,
+            height: 80,
+            fit: BoxFit.cover,
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: 9),
         Text(
           AppConstants.developerName,
           style: GoogleFonts.inter(
@@ -70,66 +86,38 @@ class FooterSection extends StatelessWidget {
     );
   }
 
-  Widget _buildSocialLinks() {
-    final socialLinks = [
-      {'icon': '💼', 'url': AppConstants.github},
-      {'icon': '🔗', 'url': AppConstants.linkedin},
-      {'icon': '📱', 'url': AppConstants.whatsapp},
-    ];
-
-    return Row(
-      children: socialLinks.map((link) {
-        return Container(
-          margin: const EdgeInsets.symmetric(horizontal: 4),
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: ColorConstants.secondaryNavy.withOpacity(0.5),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: InkWell(
-            onTap: () async {
-              if (await canLaunchUrl(Uri.parse(link['url']!))) {
-                await launchUrl(Uri.parse(link['url']!));
-              }
-            },
-            child: Text(
-              link['icon'] ?? '🔗',
-              style: GoogleFonts.inter(fontSize: 18),
-            ),
-          ),
-        );
-      }).toList(),
-    );
-  }
-
   Widget _buildBackToTop() {
-    return InkWell(
-      onTap: () {
-        // Scroll to top logic would be implemented here
-      },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          border: Border.all(color: ColorConstants.secondaryNavy),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Row(
-          children: [
-            const Icon(
-              Icons.arrow_upward,
-              color: Colors.white,
-              size: 16,
-            ),
-            const SizedBox(width: 4),
-            Text(
-              'Back to Top',
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: onBackToTop,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          decoration: BoxDecoration(
+            border: Border.all(color: ColorConstants.secondaryNavy),
+            borderRadius: BorderRadius.circular(8),
+            color: ColorConstants.secondaryNavy.withOpacity(0.2),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.arrow_upward,
                 color: Colors.white,
+                size: 16,
               ),
-            ),
-          ],
+              const SizedBox(width: 6),
+              Text(
+                'Back to Top',
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -140,17 +128,43 @@ class FooterSection extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          '© ${DateTime.now().year} ${AppConstants.developerName}. All rights reserved.',
+          '© ${DateTime.now().year} ${AppConstants.developerName}. Flutter Developer.',
           style: GoogleFonts.inter(
-            fontSize: 14,
+            fontSize: 13,
             fontWeight: FontWeight.w400,
             color: Colors.white.withOpacity(0.6),
           ),
         ),
         Text(
-          'Built with ❤️ using Flutter',
+          'Designed and Developed by Ahmed Tarek',
           style: GoogleFonts.inter(
-            fontSize: 14,
+            fontSize: 13,
+            fontWeight: FontWeight.w400,
+            color: Colors.white.withOpacity(0.6),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMobileFooterBottom() {
+    return Column(
+      children: [
+        Text(
+          '© ${DateTime.now().year} ${AppConstants.developerName}. All rights reserved.',
+          textAlign: TextAlign.center,
+          style: GoogleFonts.inter(
+            fontSize: 13,
+            fontWeight: FontWeight.w400,
+            color: Colors.white.withOpacity(0.6),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Built with ❤️ using Flutter',
+          textAlign: TextAlign.center,
+          style: GoogleFonts.inter(
+            fontSize: 13,
             fontWeight: FontWeight.w400,
             color: Colors.white.withOpacity(0.6),
           ),

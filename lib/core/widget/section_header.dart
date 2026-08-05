@@ -19,36 +19,40 @@ class SectionHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       children: [
+        // الـ Badge العلوي بخلفية شفافة وهادئة تماشياً مع الثيم الغامق
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
           decoration: BoxDecoration(
-            color: ColorConstants.lightBlue,
+            color: ColorConstants.lightBlue.withOpacity(0.15),
             borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: ColorConstants.lightBlue.withOpacity(0.3)),
           ),
           child: Text(
             title,
             style: GoogleFonts.inter(
-              fontSize: 14,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: ColorConstants.primary,
-              letterSpacing: 0.5,
+              color: ColorConstants.lightBlue,
+              letterSpacing: 1.0,
             ),
           ),
         ),
         const SizedBox(height: 16),
+        // العنوان الرئيسي بلون أبيض ناصع ومتناسق مع الخلفية الكحلي
         Text(
           subtitle,
           style: GoogleFonts.inter(
-            fontSize: 42,
+            fontSize: 38,
             fontWeight: FontWeight.w700,
-            color: ColorConstants.darkNavy,
-            letterSpacing: -1,
+            color: ColorConstants.textWhite,
+            letterSpacing: -0.5,
           ),
           textAlign: centered ? TextAlign.center : TextAlign.start,
         ),
         const SizedBox(height: 16),
+        // خط التدرج الجمالي تحت العنوان
         Container(
-          width: 60,
+          width: 50,
           height: 4,
           decoration: BoxDecoration(
             gradient: ColorConstants.primaryGradient,

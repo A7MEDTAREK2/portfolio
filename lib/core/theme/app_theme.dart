@@ -7,14 +7,13 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      colorScheme: const ColorScheme.light(
+      colorScheme: ColorScheme.light(
         primary: ColorConstants.primary,
         secondary: ColorConstants.primaryHover,
         surface: ColorConstants.surface,
         background: ColorConstants.background,
-        error: Colors.red,
+        error: ColorConstants.error,
       ),
-      fontFamily: 'Inter',
       textTheme: GoogleFonts.interTextTheme().copyWith(
         displayLarge: GoogleFonts.inter(
           fontSize: 72,

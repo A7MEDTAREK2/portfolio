@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constans/app_constants.dart';
@@ -9,12 +10,31 @@ class AboutSection extends StatelessWidget {
   const AboutSection({super.key});
 
   final List<Map<String, String>> _timeline = const [
-    {'year': '2019', 'title': 'Started Flutter Development'},
-    {'year': '2020', 'title': 'First Commercial App'},
-    {'year': '2021', 'title': 'POS Systems Specialist'},
-    {'year': '2022', 'title': 'Senior Flutter Developer'},
-    {'year': '2023', 'title': 'Cross-Platform Expert'},
-    {'year': '2024', 'title': 'Tech Lead & Consultant'},
+    {
+      'year': '2026',
+      'title': 'Started Professional Flutter Development',
+    },
+    {
+      'year': '2026',
+      'title': 'Built Notito Notes Application',
+    },
+    {
+      'year': '2026',
+      'title': 'Developed Doctor Booking System',
+    },
+    {
+      'year': '2026',
+      'title': 'Developed ModuPOS System',
+    },
+    {
+      'year': '2026',
+      'title': 'Integrated Firebase, SQLite & REST APIs',
+    },
+    {
+      'year': '2026',
+      'title': 'Applied Clean Architecture & BLoC',
+    },
+
   ];
 
   @override
@@ -53,36 +73,38 @@ class AboutSection extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          'I\'m Ahmed Tarek, a passionate Flutter Developer with 5+ years of experience building premium applications. I specialize in creating elegant, performant, and user-friendly mobile and web applications.',
+          "I'm Ahmed Tarek, a Flutter Developer passionate about building modern, high-performance applications for Mobile, Desktop, and Web. I focus on writing clean, scalable code while delivering smooth user experiences.",
           style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w400,
-            color: ColorConstants.secondaryNavy,
+            color: ColorConstants.textGray,
             height: 1.6,
           ),
         ),
         const SizedBox(height: 16),
         Text(
-          'My expertise lies in developing sophisticated POS systems, cross-platform solutions, and providing technical leadership to deliver exceptional software products.',
+          'My experience includes developing complete Point of Sale (POS) systems, integrating REST APIs, Firebase services, local databases with SQLite, and applying Clean Architecture with BLoC/Cubit to build production-ready applications.',
           style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w400,
-            color: ColorConstants.secondaryNavy,
+            color: ColorConstants.textGray,
             height: 1.6,
           ),
         ),
         const SizedBox(height: 24),
         Row(
           children: [
-            _buildStatItem('5+', 'Years Experience'),
-            const SizedBox(width: 40),
-            _buildStatItem('50+', 'Projects Delivered'),
-            const SizedBox(width: 40),
-            _buildStatItem('30+', 'Happy Clients'),
+            _buildStatItem('3+', 'Major Projects'),
+            const SizedBox(width: 40,),
+
+            _buildStatItem('10+', 'Technologies'),
+            const SizedBox(width: 40,),
+
+            _buildStatItem('100%', 'Cross Platform'),
           ],
         ),
       ],
-    );
+    ).animate().fadeIn(duration: 500.ms).slideX(begin: -0.1, end: 0);
   }
 
   Widget _buildStatItem(String number, String label) {
@@ -102,7 +124,7 @@ class AboutSection extends StatelessWidget {
           style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w500,
-            color: ColorConstants.secondaryNavy,
+            color: ColorConstants.textWhite,
           ),
         ),
       ],
@@ -113,11 +135,12 @@ class AboutSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: ColorConstants.surface,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: ColorConstants.border),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withOpacity(0.2),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -131,14 +154,14 @@ class AboutSection extends StatelessWidget {
             style: GoogleFonts.inter(
               fontSize: 24,
               fontWeight: FontWeight.w700,
-              color: ColorConstants.darkNavy,
+              color: ColorConstants.textWhite,
             ),
           ),
           const SizedBox(height: 24),
           ..._timeline.map((item) => _buildTimelineItem(item)).toList(),
         ],
       ),
-    );
+    ).animate().fadeIn(duration: 500.ms).slideX(begin: 0.1, end: 0);
   }
 
   Widget _buildTimelineItem(Map<String, String> item) {
@@ -158,7 +181,7 @@ class AboutSection extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             decoration: BoxDecoration(
-              color: ColorConstants.lightBlue,
+              color: ColorConstants.lightBlue.withOpacity(0.2),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
@@ -166,7 +189,7 @@ class AboutSection extends StatelessWidget {
               style: GoogleFonts.inter(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: ColorConstants.primary,
+                color: ColorConstants.lightBlue,
               ),
             ),
           ),
@@ -177,7 +200,7 @@ class AboutSection extends StatelessWidget {
               style: GoogleFonts.inter(
                 fontSize: 15,
                 fontWeight: FontWeight.w500,
-                color: ColorConstants.darkNavy,
+                color: ColorConstants.textWhite,
               ),
             ),
           ),

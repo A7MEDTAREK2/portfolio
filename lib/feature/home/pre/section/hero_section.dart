@@ -2,262 +2,189 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/constans/app_constants.dart';
-
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widget/responsive_layout.dart';
 
 class HeroSection extends StatelessWidget {
-  const HeroSection({super.key});
+  final VoidCallback? onGetInTouchPressed;
+
+  const HeroSection({super.key, this.onGetInTouchPressed});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 80),
-      child: ResponsiveLayout(
-        mobile: _buildMobileHero(),
-        tablet: _buildTabletHero(),
-        desktop: _buildDesktopHero(),
+      width: double.infinity,
+      constraints: BoxConstraints(
+        minHeight: MediaQuery.of(context).size.height * 0.85,
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          if (constraints.maxWidth >= 1100) {
+            return _buildDesktopLayout(context);
+          } else if (constraints.maxWidth >= 768) {
+            return _buildTabletLayout(context);
+          } else {
+            return _buildMobileLayout(context);
+          }
+        },
       ),
     );
   }
 
-  Widget _buildDesktopHero() {
-    return Container(
-      constraints: const BoxConstraints(maxWidth: AppConstants.maxWidth),
-      margin: const EdgeInsets.symmetric(horizontal: 24),
-      child: Row(
-        children: [
-          Expanded(
-            flex: 5,
-            child: _buildHeroContent(),
-          ),
-          const SizedBox(width: 60),
-          Expanded(
-            flex: 5,
-            child: _buildHeroImage(),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTabletHero() {
-    return Container(
-      constraints: const BoxConstraints(maxWidth: AppConstants.maxWidth),
-      margin: const EdgeInsets.symmetric(horizontal: 24),
-      child: Column(
-        children: [
-          _buildHeroContent(),
-          const SizedBox(height: 40),
-          _buildHeroImage(),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMobileHero() {
-    return Container(
-      constraints: const BoxConstraints(maxWidth: AppConstants.maxWidth),
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: [
-          _buildHeroContent(),
-          const SizedBox(height: 40),
-          _buildHeroImage(),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHeroContent() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildDesktopLayout(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          decoration: BoxDecoration(
-            color: ColorConstants.lightBlue,
-            borderRadius: BorderRadius.circular(20),
+        Expanded(
+          flex: 3,
+          child: _buildHeroContent(context, crossAlignment: CrossAxisAlignment.start),
+        ),
+        const SizedBox(width: 40),
+        Expanded(
+          flex: 2,
+          child: _buildHeroImage(size: 280),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTabletLayout(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _buildHeroImage(size: 220),
+        const SizedBox(height: 40),
+        _buildHeroContent(context, crossAlignment: CrossAxisAlignment.center),
+      ],
+    );
+  }
+
+  Widget _buildMobileLayout(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _buildHeroImage(size: 180),
+        const SizedBox(height: 30),
+        _buildHeroContent(context, crossAlignment: CrossAxisAlignment.center),
+      ],
+    );
+  }
+
+  Widget _buildHeroContent(BuildContext context, {required CrossAxisAlignment crossAlignment}) {
+    return Column(
+      crossAxisAlignment: crossAlignment,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(
+          "Hello, I'm",
+          style: GoogleFonts.inter(fontSize: 20, color: ColorConstants.lightBlue, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          "Ahmed Tarek",
+          textAlign: crossAlignment == CrossAxisAlignment.center ? TextAlign.center : TextAlign.start,
+          style: GoogleFonts.inter(
+            fontSize: 48,
+            fontWeight: FontWeight.bold,
+            color: ColorConstants.textWhite,
+            letterSpacing: 1.2,
           ),
-          child: Text(
-            'Hello, I\'m',
-            style: GoogleFonts.inter(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: ColorConstants.primary,
-              letterSpacing: 0.5,
-            ),
-          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          "Flutter Developer",
+          style: GoogleFonts.inter(fontSize: 24, color: ColorConstants.textGray, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 20),
         Text(
-          AppConstants.developerName,
-          style: GoogleFonts.inter(
-            fontSize: 64,
-            fontWeight: FontWeight.w800,
-            color: ColorConstants.darkNavy,
-            letterSpacing: -2,
-          ),
+          "I build high-performance, beautiful, and fully responsive cross-platform applications.",
+          textAlign: crossAlignment == CrossAxisAlignment.center ? TextAlign.center : TextAlign.start,
+          style: GoogleFonts.inter(fontSize: 16, color: ColorConstants.textGray, height: 1.5),
         ),
-        const SizedBox(height: 8),
-        Text(
-          AppConstants.developerTitle,
-          style: GoogleFonts.inter(
-            fontSize: 28,
-            fontWeight: FontWeight.w600,
-            color: ColorConstants.primary,
-            letterSpacing: -0.5,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          AppConstants.developerSubtitle,
-          style: GoogleFonts.inter(
-            fontSize: 20,
-            fontWeight: FontWeight.w400,
-            color: ColorConstants.secondaryNavy,
-          ),
-        ),
-        const SizedBox(height: 24),
-        Text(
-          'Building premium Flutter applications with 5+ years of experience. '
-              'Specializing in POS systems and cross-platform development.',
-          style: GoogleFonts.inter(
-            fontSize: 18,
-            fontWeight: FontWeight.w400,
-            color: ColorConstants.secondaryNavy,
-            height: 1.6,
-          ),
-        ),
-        const SizedBox(height: 32),
-        Row(
+        const SizedBox(height: 30),
+        Wrap(
+          spacing: 15,
+          runSpacing: 15,
+          alignment: crossAlignment == CrossAxisAlignment.center ? WrapAlignment.center : WrapAlignment.start,
           children: [
-            _buildPrimaryButton(),
-            const SizedBox(width: 16),
-            _buildSecondaryButton(),
+            // زرار Get in Touch (بيوديه لسكشن الـ Contact)
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                backgroundColor: ColorConstants.primary,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+              onPressed: onGetInTouchPressed,
+              child: Text("Get in Touch", style: GoogleFonts.inter(color: Colors.white, fontWeight: FontWeight.w600)),
+            ),
+            // زرار Preview CV (لعرض المعاينة من الـ Assets)
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                side: const BorderSide(color: ColorConstants.border),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+              onPressed: () async {
+                final Uri pdfUri = Uri.parse('assets/files/Ahmed_Tarek_linkin.pdf');
+
+                try {
+                  await launchUrl(
+                    pdfUri,
+                    mode: LaunchMode.externalApplication,
+                  );
+                } catch (e) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Could not open PDF preview: $e')),
+                    );
+                  }
+                }
+              },
+              child: Text("Preview CV", style: GoogleFonts.inter(color: ColorConstants.textWhite, fontWeight: FontWeight.w600)),
+            ),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildHeroImage() {
-    return Container(
-      height: 500,
-      decoration: BoxDecoration(
-        color: ColorConstants.lightBlue,
-        borderRadius: BorderRadius.circular(24),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            ColorConstants.lightBlue,
-            ColorConstants.primary.withOpacity(0.1),
+  Widget _buildHeroImage({double size = 500}) {
+    return Center(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: ColorConstants.primaryGradient,
+          boxShadow: [
+            BoxShadow(
+              color: ColorConstants.primary.withOpacity(0.3),
+              blurRadius: 30,
+              spreadRadius: 5,
+            ),
           ],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: ColorConstants.primary.withOpacity(0.2),
-            blurRadius: 60,
-            offset: const Offset(0, 20),
-          ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            top: -50,
-            right: -50,
-            child: Container(
-              width: 300,
-              height: 300,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    ColorConstants.primary.withOpacity(0.2),
-                    Colors.transparent,
-                  ],
-                ),
+        child: Padding(
+          padding: const EdgeInsets.all(4.0),
+          child: ClipOval(
+            child: Transform.scale(
+              scale: 1.15, // تقدر تزود الرقم ده (مثلاً 1.2 أو 1.3) لو حابب تكبر الصورة أكتر جوه الدائرة
+              child: Image.asset(
+                'assets/images/profile.png',
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Center(
+                    child: Icon(
+                      Icons.person,
+                      size: 80,
+                      color: Colors.white,
+                    ),
+                  );
+                },
               ),
             ),
           ),
-          Positioned(
-            bottom: -50,
-            left: -50,
-            child: Container(
-              width: 200,
-              height: 200,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    Colors.purple.withOpacity(0.2),
-                    Colors.transparent,
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Center(
-            child: Container(
-              width: 200,
-              height: 200,
-              decoration: BoxDecoration(
-                color: ColorConstants.primary.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(100),
-              ),
-              child: Center(
-                child: Text(
-                  '👨‍💻',
-                  style: GoogleFonts.inter(fontSize: 80),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPrimaryButton() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-      decoration: BoxDecoration(
-        gradient: ColorConstants.primaryGradient,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: ColorConstants.primary.withOpacity(0.3),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Text(
-        'Hire Me',
-        style: GoogleFonts.inter(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: Colors.white,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSecondaryButton() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-      decoration: BoxDecoration(
-        border: Border.all(color: ColorConstants.primary),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        'View Projects',
-        style: GoogleFonts.inter(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: ColorConstants.primary,
         ),
       ),
     );

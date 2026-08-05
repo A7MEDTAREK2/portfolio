@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/constans/app_constants.dart';
 
+import '../../../../core/constans/app_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widget/section_header.dart';
 
@@ -52,9 +53,12 @@ class ProcessSection extends StatelessWidget {
             ),
             const SizedBox(height: 48),
             Row(
-              children: _processSteps.map((step) {
+              children: _processSteps.asMap().entries.map((entry) {
                 return Expanded(
-                  child: _buildProcessStep(step),
+                  child: _buildProcessStep(entry.value)
+                      .animate()
+                      .fadeIn(duration: 400.ms, delay: (entry.key * 100).ms)
+                      .slideY(begin: 0.2, end: 0),
                 );
               }).toList(),
             ),
@@ -93,7 +97,7 @@ class ProcessSection extends StatelessWidget {
             style: GoogleFonts.inter(
               fontSize: 18,
               fontWeight: FontWeight.w600,
-              color: ColorConstants.darkNavy,
+              color: ColorConstants.textWhite,
             ),
           ),
           const SizedBox(height: 8),
@@ -102,7 +106,7 @@ class ProcessSection extends StatelessWidget {
             style: GoogleFonts.inter(
               fontSize: 14,
               fontWeight: FontWeight.w400,
-              color: ColorConstants.secondaryNavy,
+              color: ColorConstants.textGray,
               height: 1.4,
             ),
             textAlign: TextAlign.center,
