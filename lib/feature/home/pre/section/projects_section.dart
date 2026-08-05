@@ -61,16 +61,15 @@ class ProjectsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
 
-    // تحديد عدد الأعمدة ونسبة الابعاد بناءً على عرض الشاشة
     int crossAxisCount = 3;
-    double childAspectRatio = 0.55;
+    double childAspectRatio = 0.52;
 
     if (screenWidth < 768) {
-      crossAxisCount = 1; // للموبايل
-      childAspectRatio = 0.75;
+      crossAxisCount = 1;
+      childAspectRatio = 0.68;
     } else if (screenWidth < 1100) {
-      crossAxisCount = 2; // للتابلت
-      childAspectRatio = 0.55;
+      crossAxisCount = 2;
+      childAspectRatio = 0.52;
     }
 
     return Container(
@@ -132,7 +131,7 @@ class ProjectsSection extends StatelessWidget {
               top: Radius.circular(16),
             ),
             child: AspectRatio(
-              aspectRatio: 10 / 9, // معدل أبعاد الصورة ليكون مناسب لعرض الكارت
+              aspectRatio: 16 / 9,
               child: Image.asset(
                 project['image'],
                 fit: BoxFit.cover,

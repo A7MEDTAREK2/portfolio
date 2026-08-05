@@ -39,30 +39,51 @@ class ProcessSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double screenWidth = MediaQuery.of(context).size.width;
+    final bool isDesktop = screenWidth >= 992;
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 80),
+      padding: EdgeInsets.symmetric(
+        horizontal: isDesktop ? 24 : 16,
+        vertical: 80,
+      ),
       color: ColorConstants.background,
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: AppConstants.maxWidth),
-        margin: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          children: [
-            const SectionHeader(
-              title: 'PROCESS',
-              subtitle: 'How I Work',
-            ),
-            const SizedBox(height: 48),
-            Row(
-              children: _processSteps.asMap().entries.map((entry) {
-                return Expanded(
-                  child: _buildProcessStep(entry.value)
-                      .animate()
-                      .fadeIn(duration: 400.ms, delay: (entry.key * 100).ms)
-                      .slideY(begin: 0.2, end: 0),
-                );
-              }).toList(),
-            ),
-          ],
+      child: Center(
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: AppConstants.maxWidth),
+          margin: EdgeInsets.symmetric(horizontal: isDesktop ? 24 : 8),
+          child: Column(
+            children: [
+              const SectionHeader(
+                title: 'PROCESS',
+                subtitle: 'How I Work',
+              ),
+              const SizedBox(height: 48),
+              isDesktop
+                  ? Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: _processSteps.asMap().entries.map((entry) {
+                  return Expanded(
+                    child: _buildProcessStep(entry.value)
+                        .animate()
+                        .fadeIn(duration: 400.ms, delay: (entry.key * 100).ms)
+                        .slideY(begin: 0.2, end: 0),
+                  );
+                }).toList(),
+              )
+                  : Column(
+                children: _processSteps.asMap().entries.map((entry) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 32),
+                    child: _buildProcessStep(entry.value)
+                        .animate()
+                        .fadeIn(duration: 400.ms, delay: (entry.key * 100).ms)
+                        .slideY(begin: 0.2, end: 0),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
         ),
       ),
     );
