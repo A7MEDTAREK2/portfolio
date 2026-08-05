@@ -125,19 +125,17 @@ class HeroSection extends StatelessWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               onPressed: () async {
-                final Uri url = Uri.parse('/Ahmed_Tarek_CV.pdf');
+                final uri = Uri.base.resolve('Ahmed_Tarek_CV.pdf');
 
-                if (await canLaunchUrl(url)) {
+                try {
                   await launchUrl(
-                    url,
+                    uri,
                     mode: LaunchMode.platformDefault,
                   );
-                } else {
+                } catch (e) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Could not open CV'),
-                      ),
+                      SnackBar(content: Text('Could not open CV: $e')),
                     );
                   }
                 }
