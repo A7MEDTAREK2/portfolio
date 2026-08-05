@@ -125,7 +125,7 @@ class HeroSection extends StatelessWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               onPressed: () async {
-                final uri = Uri.base.resolve('Ahmed_Tarek_CV.pdf');
+                final uri = Uri.base.resolve('/Ahmed_Tarek_linkin.pdf');
 
                 try {
                   await launchUrl(
