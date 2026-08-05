@@ -247,7 +247,7 @@ class _NavbarState extends State<Navbar> {
       children: _menuItems.asMap().entries.map((entry) {
         final isSelected = widget.selectedIndex == entry.key;
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 9),
           child: MouseRegion(
             cursor: SystemMouseCursors.click,
             child: GestureDetector(
