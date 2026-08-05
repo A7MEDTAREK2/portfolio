@@ -125,17 +125,19 @@ class HeroSection extends StatelessWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               onPressed: () async {
-                final Uri pdfUri = Uri.parse('assets/files/Ahmed_Tarek_linkin.pdf');
+                final Uri url = Uri.parse('/Ahmed_Tarek_CV.pdf');
 
-                try {
+                if (await canLaunchUrl(url)) {
                   await launchUrl(
-                    pdfUri,
-                    mode: LaunchMode.externalApplication,
+                    url,
+                    mode: LaunchMode.platformDefault,
                   );
-                } catch (e) {
+                } else {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Could not open PDF preview: $e')),
+                      const SnackBar(
+                        content: Text('Could not open CV'),
+                      ),
                     );
                   }
                 }
