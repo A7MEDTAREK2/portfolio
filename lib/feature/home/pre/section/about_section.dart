@@ -34,35 +34,51 @@ class AboutSection extends StatelessWidget {
       'year': '2026',
       'title': 'Applied Clean Architecture & BLoC',
     },
-
   ];
 
   @override
   Widget build(BuildContext context) {
+    final double screenWidth = MediaQuery.of(context).size.width;
+    final bool isDesktop = screenWidth >= 992;
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 80),
+      padding: EdgeInsets.symmetric(
+        horizontal: isDesktop ? 24 : 16,
+        vertical: 80,
+      ),
       color: ColorConstants.background,
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: AppConstants.maxWidth),
-        margin: const EdgeInsets.symmetric(horizontal: 24),
-        child: Row(
-          children: [
-            Expanded(
-              flex: 5,
-              child: _buildAboutContent(),
-            ),
-            const SizedBox(width: 60),
-            Expanded(
-              flex: 4,
-              child: _buildTimeline(),
-            ),
-          ],
+      child: Center(
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: AppConstants.maxWidth),
+          margin: EdgeInsets.symmetric(horizontal: isDesktop ? 24 : 8),
+          child: isDesktop
+              ? Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 5,
+                child: _buildAboutContent(context),
+              ),
+              const SizedBox(width: 60),
+              Expanded(
+                flex: 4,
+                child: _buildTimeline(context),
+              ),
+            ],
+          )
+              : Column(
+            children: [
+              _buildAboutContent(context),
+              const SizedBox(height: 48),
+              _buildTimeline(context),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildAboutContent() {
+  Widget _buildAboutContent(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -92,14 +108,12 @@ class AboutSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 24),
-        Row(
+        Wrap(
+          spacing: 40,
+          runSpacing: 20,
           children: [
             _buildStatItem('3+', 'Major Projects'),
-            const SizedBox(width: 40,),
-
             _buildStatItem('10+', 'Technologies'),
-            const SizedBox(width: 40,),
-
             _buildStatItem('100%', 'Cross Platform'),
           ],
         ),
@@ -109,6 +123,7 @@ class AboutSection extends StatelessWidget {
 
   Widget _buildStatItem(String number, String label) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           number,
@@ -131,7 +146,7 @@ class AboutSection extends StatelessWidget {
     );
   }
 
-  Widget _buildTimeline() {
+  Widget _buildTimeline(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(

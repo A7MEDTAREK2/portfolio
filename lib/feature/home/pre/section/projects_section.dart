@@ -27,7 +27,6 @@ class ProjectsSection extends StatelessWidget {
       'image': 'assets/images/modu.png',
       'github': 'https://github.com/A7MEDTAREK2/pos',
     },
-
     {
       'title': 'Notito',
       'description':
@@ -42,7 +41,6 @@ class ProjectsSection extends StatelessWidget {
       'image': 'assets/images/notito.png',
       'github': 'https://github.com/A7MEDTAREK2/notes_app',
     },
-
     {
       'title': 'Doctor Booking',
       'description':
@@ -58,8 +56,23 @@ class ProjectsSection extends StatelessWidget {
       'github': 'https://github.com/A7MEDTAREK2/docdoc',
     },
   ];
+
   @override
   Widget build(BuildContext context) {
+    final double screenWidth = MediaQuery.of(context).size.width;
+
+    // تحديد عدد الأعمدة ونسبة الابعاد بناءً على عرض الشاشة
+    int crossAxisCount = 3;
+    double childAspectRatio = 0.55;
+
+    if (screenWidth < 768) {
+      crossAxisCount = 1; // للموبايل
+      childAspectRatio = 0.75;
+    } else if (screenWidth < 1100) {
+      crossAxisCount = 2; // للتابلت
+      childAspectRatio = 0.55;
+    }
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(
@@ -83,11 +96,11 @@ class ProjectsSection extends StatelessWidget {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: _projects.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
                   crossAxisSpacing: 24,
                   mainAxisSpacing: 24,
-                  childAspectRatio: .50,
+                  childAspectRatio: childAspectRatio,
                 ),
                 itemBuilder: (context, index) {
                   return _buildProjectCard(context, _projects[index])
@@ -119,10 +132,10 @@ class ProjectsSection extends StatelessWidget {
               top: Radius.circular(16),
             ),
             child: AspectRatio(
-              aspectRatio: 9 / 9,
+              aspectRatio: 10 / 9, // معدل أبعاد الصورة ليكون مناسب لعرض الكارت
               child: Image.asset(
                 project['image'],
-                fit: BoxFit.fitWidth,
+                fit: BoxFit.cover,
                 alignment: Alignment.topCenter,
               ),
             ),
@@ -181,7 +194,6 @@ class ProjectsSection extends StatelessWidget {
                   ),
                   const Spacer(),
                   const SizedBox(height: 20),
-                  // زرار واحد فقط لعرض المشروع يفتح رابط الـ GitHub المخصص
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
