@@ -42,7 +42,7 @@ class ProjectsSection extends StatelessWidget {
       'github': 'https://github.com/A7MEDTAREK2/notes_app',
     },
     {
-      'title': 'Doctor Booking',
+      'title': 'DocLink',
       'description':
       'A doctor appointment booking application with authentication, doctor browsing, appointment scheduling, REST API integration, responsive UI, and scalable state management using BLoC.',
       'technologies': [
