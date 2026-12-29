@@ -3,10 +3,10 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../widget/navbar.dart';
 import '../section/hero_section.dart';
-import '../section/about_section.dart';
-import '../section/services_section.dart';
 import '../section/projects_section.dart';
+import '../section/services_section.dart';
 import '../section/tech_stack_section.dart';
+import '../section/about_section.dart';
 import '../section/process_section.dart';
 import '../section/contact_section.dart';
 import '../section/footer_section.dart';
@@ -20,6 +20,8 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final ScrollController _scrollController = ScrollController();
+  final List<GlobalKey> _sectionKeys = List.generate(6, (_) => GlobalKey());
+
   int _currentNavIndex = 0;
   bool _isAutoScrolling = false;
 
@@ -32,64 +34,50 @@ class _HomePageState extends State<HomePage> {
   void _onScroll() {
     if (_isAutoScrolling) return;
 
-    final offset = _scrollController.offset;
-    int newIndex = 0;
-
-    // تتبع دقيق لأماكن السكشنز أثناء السكرول اليدوي
-    if (offset >= 3800) {
-      newIndex = 4; // Contact
-    } else if (offset >= 3000) {
-      newIndex = 3; // About & Process
-    } else if (offset >= 1500) {
-      newIndex = 2; // Services & Tech Stack
-    } else if (offset >= 500) {
-      newIndex = 1; // Projects
-    } else {
-      newIndex = 0; // Home
+    int activeIndex = 0;
+    for (int i = 0; i < _sectionKeys.length; i++) {
+      final ctx = _sectionKeys[i].currentContext;
+      if (ctx == null) continue;
+      final box = ctx.findRenderObject() as RenderBox?;
+      if (box == null) continue;
+      final dy = box.localToGlobal(Offset.zero).dy;
+      if (dy <= 220) {
+        activeIndex = i;
+      }
     }
 
-    if (_currentNavIndex != newIndex) {
-      setState(() {
-        _currentNavIndex = newIndex;
-      });
+    if (_currentNavIndex != activeIndex) {
+      setState(() => _currentNavIndex = activeIndex);
     }
   }
 
-  void _scrollToSection(int index) {
+  Future<void> _scrollToSection(int index) async {
+    if (index < 0 || index >= _sectionKeys.length) return;
     setState(() {
       _currentNavIndex = index;
       _isAutoScrolling = true;
     });
 
-    double targetOffset = 0.0;
-    switch (index) {
-      case 0:
-        targetOffset = 0.0; // Home
-        break;
-      case 1:
-        targetOffset = 600.0; // Projects
-        break;
-      case 2:
-        targetOffset = 1500.0; // Services & Tech Stack
-        break;
-      case 3:
-        targetOffset = 3600.0; // About & Process (تم ضبط المسافة لتناسب مكان الـ About بالظبط)
-        break;
-      case 4:
-        targetOffset = 4800.0; // Contact (آخر الصفحة خالص)
-        break;
+    if (index == 0) {
+      await _scrollController.animateTo(
+        0,
+        duration: const Duration(milliseconds: 650),
+        curve: Curves.easeInOutCubic,
+      );
+    } else {
+      final ctx = _sectionKeys[index].currentContext;
+      if (ctx != null) {
+        await Scrollable.ensureVisible(
+          ctx,
+          duration: const Duration(milliseconds: 650),
+          curve: Curves.easeInOutCubic,
+          alignment: 0.0,
+        );
+      }
     }
 
-    _scrollController
-        .animateTo(
-      targetOffset.clamp(0.0, _scrollController.position.maxScrollExtent),
-      duration: const Duration(milliseconds: 700),
-      curve: Curves.easeInOutCubic,
-    )
-        .then((_) {
-      Future.delayed(const Duration(milliseconds: 200), () {
-        _isAutoScrolling = false;
-      });
+    Future.delayed(const Duration(milliseconds: 180), () {
+      if (mounted) _isAutoScrolling = false;
     });
   }
 
@@ -112,27 +100,48 @@ class _HomePageState extends State<HomePage> {
             )
                 .animate()
                 .fadeIn(duration: 300.ms)
-                .slideY(begin: -0.2, end: 0),
+                .slideY(begin: -0.15, end: 0),
             Expanded(
-              child: ListView(
+              child: SingleChildScrollView(
                 controller: _scrollController,
                 physics: const BouncingScrollPhysics(),
-                children: [
-                  HeroSection(
-                    onGetInTouchPressed: () => _scrollToSection(4),
-                  ),
-                  const ProjectsSection(),
-                  const ServicesSection(),
-                  const TechStackSection(),
-                  const AboutSection(),
-                  const ProcessSection(),
-                  const ContactSection(),
-                  RepaintBoundary(
-                    child: FooterSection(
-                      onBackToTop: () => _scrollToSection(0),
+                child: Column(
+                  children: [
+                    KeyedSubtree(
+                      key: _sectionKeys[0],
+                      child: HeroSection(
+                        onGetInTouchPressed: () => _scrollToSection(5),
+                        onExploreModuPressed: () => _scrollToSection(1),
+                      ),
                     ),
-                  ),
-                ],
+                    KeyedSubtree(
+                      key: _sectionKeys[1],
+                      child: const ProjectsSection(),
+                    ),
+                    KeyedSubtree(
+                      key: _sectionKeys[2],
+                      child: const ServicesSection(),
+                    ),
+                    KeyedSubtree(
+                      key: _sectionKeys[3],
+                      child: const TechStackSection(),
+                    ),
+                    KeyedSubtree(
+                      key: _sectionKeys[4],
+                      child: const AboutSection(),
+                    ),
+                    const ProcessSection(),
+                    KeyedSubtree(
+                      key: _sectionKeys[5],
+                      child: const ContactSection(),
+                    ),
+                    RepaintBoundary(
+                      child: FooterSection(
+                        onBackToTop: () => _scrollToSection(0),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

@@ -1,33 +1,48 @@
 import 'package:flutter/material.dart';
 
 class ColorConstants {
-  // الألوان الأساسية (درجات الكحلي والأزرق العميق للخلفيات والبطاقات)
-  static const Color darkNavy = Color(0xFF0B132B);      // كحلي غامق جداً وفخم للخلفية الرئيسية
-  static const Color secondaryNavy = Color(0xFF1C2541); // كحلي متوسط للبطاقات والـ Sections
-  static const Color primary = Color(0xFF3A86EF);       // أزرق ساطع ومميز للعناوين والأزرار البارزة
-  static const Color primaryHover = Color(0xFF4361EE);  // درجة أزرق عند الـ Hover
+  // MODU Official Brand Palette — Midnight Navy, Electric Cyan & Emerald
+  static const Color darkNavy = Color(0xFF03091A);
+  static const Color secondaryNavy = Color(0xFF0B1530);
+  static const Color cardSurface = Color(0xFF0F1D3A);
+  static const Color cardSurfaceAlt = Color(0xFF132447);
 
-  static const Color lightBlue = Color(0xFF48CAE4);     // أزرق فاتح هادئ للتفاصيل البسيطة
+  static const Color primary = Color(0xFF2563EB);
+  static const Color primaryHover = Color(0xFF1D4ED8);
+  static const Color lightBlue = Color(0xFF38BDF8);
+  static const Color emerald = Color(0xFF34D399);
+  static const Color amber = Color(0xFFFBBF24);
 
-  // الألوان الثابتة (الأبيض للعناصر والزرارير حسب طلبك)
-  static const Color background = Color(0xFF0B132B);    // الخلفية العامة للموقع
-  static const Color surface = Color(0xFF1C2541);       // خلفية الكروت (Cards)
-  static const Color textWhite = Color(0xFFFFFFFF);     // نصوص بيضاء صريحة للوضوح التام
-  static const Color textGray = Color(0xFF8D99AE);      // نصوص رمادية هادئة للوصف
+  static const Color background = Color(0xFF03091A);
+  static const Color surface = Color(0xFF0C1733);
+  static const Color textWhite = Color(0xFFF8FAFC);
+  static const Color textSecondary = Color(0xFFCBD5E1);
+  static const Color textGray = Color(0xFF94A3B8);
 
-  static const Color border = Color(0xFF2B3A67);        // حدود هادئة ومتناسقة مع الكحلي
-  static const Color success = Color(0xFF2EC4B6);       // أخضر هادئ للنجاح أو المتاح للعمل
-  static const Color error = Color(0xFFEF476F);         // أحمر هادئ للـ Errors
+  static const Color border = Color(0xFF1E3A5F);
+  static const Color success = Color(0xFF10B981);
+  static const Color error = Color(0xFFF43F5E);
 
-  // تدرجات لونية (Gradients) فخمة متناسقة مع الكحلي والأزرق
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [Color(0xFF3A86EF), Color(0xFF4361EE)],
+    colors: [Color(0xFF2563EB), Color(0xFF0EA5E9)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
+  static const LinearGradient accentGradient = LinearGradient(
+    colors: [Color(0xFF38BDF8), Color(0xFF34D399)],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
+
   static const LinearGradient heroGradient = LinearGradient(
-    colors: [Color(0xFF0B132B), Color(0xFF1C2541), Color(0xFF3A86EF)],
+    colors: [Color(0xFF091B42), Color(0xFF05112B), Color(0xFF03091A)],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
+
+  static const LinearGradient cardGradient = LinearGradient(
+    colors: [Color(0xFF112142), Color(0xFF0A152C)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );

@@ -1,62 +1,86 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
 
 class SectionHeader extends StatelessWidget {
   final String title;
   final String subtitle;
+  final String? description;
   final bool centered;
 
   const SectionHeader({
     super.key,
     required this.title,
     required this.subtitle,
+    this.description,
     this.centered = true,
   });
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final isMobile = width < 768;
+
     return Column(
-      crossAxisAlignment: centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      crossAxisAlignment:
+          centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       children: [
-        // الـ Badge العلوي بخلفية شفافة وهادئة تماشياً مع الثيم الغامق
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
           decoration: BoxDecoration(
-            color: ColorConstants.lightBlue.withOpacity(0.15),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: ColorConstants.lightBlue.withOpacity(0.3)),
+            color: ColorConstants.lightBlue.withOpacity(0.12),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: ColorConstants.lightBlue.withOpacity(0.38),
+            ),
           ),
           child: Text(
             title,
-            style: GoogleFonts.inter(
+            style: AppTextStyles.font(
+              context,
               fontSize: 13,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
               color: ColorConstants.lightBlue,
               letterSpacing: 1.0,
             ),
           ),
         ),
         const SizedBox(height: 16),
-        // العنوان الرئيسي بلون أبيض ناصع ومتناسق مع الخلفية الكحلي
         Text(
           subtitle,
-          style: GoogleFonts.inter(
-            fontSize: 38,
-            fontWeight: FontWeight.w700,
+          style: AppTextStyles.font(
+            context,
+            fontSize: isMobile ? 28 : 38,
+            fontWeight: FontWeight.w800,
             color: ColorConstants.textWhite,
-            letterSpacing: -0.5,
+            height: 1.25,
           ),
           textAlign: centered ? TextAlign.center : TextAlign.start,
         ),
-        const SizedBox(height: 16),
-        // خط التدرج الجمالي تحت العنوان
+        if (description != null) ...[
+          const SizedBox(height: 12),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: Text(
+              description!,
+              style: AppTextStyles.font(
+                context,
+                fontSize: isMobile ? 15 : 17,
+                fontWeight: FontWeight.w400,
+                color: ColorConstants.textGray,
+                height: 1.65,
+              ),
+              textAlign: centered ? TextAlign.center : TextAlign.start,
+            ),
+          ),
+        ],
+        const SizedBox(height: 18),
         Container(
-          width: 50,
+          width: 64,
           height: 4,
           decoration: BoxDecoration(
-            gradient: ColorConstants.primaryGradient,
-            borderRadius: BorderRadius.circular(2),
+            gradient: ColorConstants.accentGradient,
+            borderRadius: BorderRadius.circular(999),
           ),
         ),
       ],

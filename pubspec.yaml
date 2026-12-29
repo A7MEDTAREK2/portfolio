@@ -1,5 +1,5 @@
 name: ahmed_tarek_portfolio
-description: Premium Portfolio Website for Ahmed Tarek - Flutter Developer
+description: Official MODU Showcase Website — ModuPOS & ModuX (One Business. One System)
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -23,5 +23,17 @@ flutter:
 
   assets:
     - assets/images/
-    - assets/icons/
-    - assets/files/
+
+  fonts:
+    - family: Dubai
+      fonts:
+        - asset: assets/fonts/DUBAI-REGULAR.TTF
+          weight: 400
+        - asset: assets/fonts/DUBAI-MEDIUM.TTF
+          weight: 500
+        - asset: assets/fonts/DUBAI-MEDIUM.TTF
+          weight: 600
+        - asset: assets/fonts/DUBAI-BOLD.TTF
+          weight: 700
+        - asset: assets/fonts/DUBAI-BOLD.TTF
+          weight: 800

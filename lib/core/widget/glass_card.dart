@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
-class GlassCard extends StatelessWidget {
+class GlassCard extends StatefulWidget {
   final Widget child;
   final EdgeInsets padding;
   final double? width;
   final double? height;
   final VoidCallback? onTap;
+  final Color? borderColor;
+  final double borderRadius;
 
   const GlassCard({
     super.key,
@@ -15,29 +17,65 @@ class GlassCard extends StatelessWidget {
     this.width,
     this.height,
     this.onTap,
+    this.borderColor,
+    this.borderRadius = 20,
   });
 
   @override
+  State<GlassCard> createState() => _GlassCardState();
+}
+
+class _GlassCardState extends State<GlassCard> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: height,
-      padding: padding,
+    final activeBorder = widget.borderColor ?? ColorConstants.lightBlue;
+
+    Widget content = AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOutCubic,
+      width: widget.width,
+      height: widget.height,
+      padding: widget.padding,
       decoration: BoxDecoration(
-        color: ColorConstants.surface.withOpacity(0.8),
-        borderRadius: BorderRadius.circular(16),
+        gradient: ColorConstants.cardGradient,
+        borderRadius: BorderRadius.circular(widget.borderRadius),
         border: Border.all(
-          color: ColorConstants.border.withOpacity(0.3),
+          color: _hovered
+              ? activeBorder.withOpacity(0.65)
+              : (widget.borderColor ?? ColorConstants.border).withOpacity(0.55),
+          width: 1.4,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 20,
-            offset: const Offset(0, 4),
+            color: _hovered
+                ? activeBorder.withOpacity(0.16)
+                : Colors.black.withOpacity(0.28),
+            blurRadius: _hovered ? 28 : 20,
+            offset: const Offset(0, 8),
           ),
         ],
       ),
-      child: child,
+      child: widget.child,
+    );
+
+    if (widget.onTap != null) {
+      return MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: content,
+        ),
+      );
+    }
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: content,
     );
   }
 }
